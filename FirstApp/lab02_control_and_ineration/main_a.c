@@ -43,7 +43,7 @@ int main(void)
         double x = a + (double)i * h;
 
         /* ОДЗ: (10.5*x >= 0) И (|cbrt(x^2) - 1/7| > DOMAIN_EPS) */
-        if ((10.5 * x >= 0) && (fabs(cbrt(x * x) - 1.0 / 7.0) > DOMAIN_EPS)) {
+        if ((10.5 * x > DOMAIN_EPS) && (fabs(cbrt(x * x) - 1.0 / 7.0) > DOMAIN_EPS)) {
             /* y = 2*pi*x - |sin(sqrt(10.5x))| / (cbrt(x^2) - 1/7) */
             double y = 2.0 * acos(-1.0) * x - fabs(sin(sqrt(10.5 * x))) / (cbrt(x * x) - 1.0 / 7.0);
 
