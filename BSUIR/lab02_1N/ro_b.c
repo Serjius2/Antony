@@ -26,7 +26,7 @@ if (eps <= 0.0) {
         
         double next_t = t * z / (k + 1);
         
-        if (fabs(next_t) <= eps) { 
+        if (fabs(next_t) <= eps) {
             converged = 1; 
         } else {
             t = next_t;
@@ -48,7 +48,7 @@ if (eps <= 0.0) {
         printf("Число итераций (N):                 %d\n", N);
     } else {
         printf("\nОШИБКА: Достигнут защитный лимит %d итераций.\n", MAX_ITERATIONS);
-        printf("Сходимость не достигнута. Проверьте входные данные z.\n");
+        printf("Сходимость не достигнута. Проверьте входные данные z или eps.\n");
     }
 
     return 0;
